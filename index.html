@@ -139,6 +139,48 @@ button:focus-visible,.link-btn:focus-visible{
 @media (prefers-reduced-motion:reduce){
   button,.link-btn{transition:none;}
 }
+
+/* Keep the page within the viewport, including native form controls. */
+*,*::before,*::after{box-sizing:border-box;}
+html,body{width:100%;min-width:0;}
+html{overscroll-behavior-x:none;}
+body{touch-action:pan-y pinch-zoom;}
+.card,.form-row,#inputArea{min-width:0;}
+.form-row input,.form-row select{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.player-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  min-width:0;
+  overflow-x:hidden;
+  overscroll-behavior-x:none;
+}
+.player-list label{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.player-list input{flex:none;}
+.timer{white-space:nowrap;}
+.counter{gap:6px;min-width:0;}
+.counter > div:first-child{min-width:0;overflow-wrap:anywhere;}
+.value{flex:0 0 30px;}
+@media (max-width:600px){
+  .player-list{
+    grid-template-columns:minmax(0,1fr);
+    max-height:none;
+    overflow:visible;
+    gap:2px;
+  }
+  .player-list label{min-height:44px;}
+  .player-list .timer{margin-left:auto;}
+  .form-row input,.form-row select{font-size:16px;}
+  .counter button{flex-basis:44px;width:44px;height:44px;}
+}
 </style>
 </head>
 
